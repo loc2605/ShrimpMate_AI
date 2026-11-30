@@ -1,5 +1,6 @@
 import logging
 import sys
+import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -99,7 +100,6 @@ app.add_middleware(
 @app.middleware("http")
 async def add_process_time_header(request: Request, call_next):
     """Middleware đo thời gian xử lý của mỗi yêu cầu và gắn vào header phản hồi."""
-    import time
     start_time = time.perf_counter()
     response = await call_next(request)
     process_time_ms = (time.perf_counter() - start_time) * 1000.0

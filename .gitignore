@@ -67,6 +67,4 @@ checkpoints/
 .coverage
 htmlcov/
 
-# Setup scripts
-create_20_commits.ps1
 

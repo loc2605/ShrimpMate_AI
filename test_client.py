@@ -1,14 +1,14 @@
 """Client kiểm thử tích hợp cho dịch vụ AI dự báo lượng thức ăn ShrimpMate."""
 
 import json
-import requests
+import httpx
 
 BASE_URL = "http://localhost:8000"
 
 
 def test_health():
     print("\n--- 1. Kiểm tra GET /health ---")
-    res = requests.get(f"{BASE_URL}/health")
+    res = httpx.get(f"{BASE_URL}/health")
     print(f"Mã trạng thái phản hồi: {res.status_code}")
     print(json.dumps(res.json(), indent=2, ensure_ascii=False))
     assert res.status_code == 200
@@ -27,7 +27,7 @@ def test_predict_feed_demand():
         "prevFeedAmountKg": 10.0,
         "waterChangeM3": 20.0,
     }
-    res = requests.post(f"{BASE_URL}/ai/predict-feed-demand", json=payload)
+    res = httpx.post(f"{BASE_URL}/ai/predict-feed-demand", json=payload)
     print(f"Mã trạng thái phản hồi: {res.status_code}")
     print(json.dumps(res.json(), indent=2, ensure_ascii=False))
     assert res.status_code == 200
@@ -44,7 +44,7 @@ if __name__ == "__main__":
         test_health()
         test_predict_feed_demand()
         print("\nTẤT CẢ BỘ TEST ĐÃ HOÀN TẤT THÀNH CÔNG!")
-    except requests.exceptions.ConnectionError:
+    except httpx.ConnectError:
         print(f"\nKhông thể kết nối đến {BASE_URL}. Vui lòng khởi động server trước (python -m uvicorn app.main:app --port 8000).")
     except Exception as e:
         print(f"\nKiểm thử thất bại: {e}")
