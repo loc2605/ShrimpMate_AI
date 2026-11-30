@@ -1,10 +1,8 @@
 """
 ====================================================================================================
-BỘ CÔNG THƯƠNG - TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP TP. HỒ CHÍ MINH (IUH) - KHOA CÔNG NGHỆ THÔNG TIN
 ĐỀ TÀI KHÓA LUẬN TỐT NGHIỆP:
 ShrimpMate - HỆ THỐNG PHẦN MỀM QUẢN LÝ VÀ CẢNH BÁO TỰ ĐỘNG CHO HỆ THỐNG CHO TÔM ĂN THÔNG MINH SỬ DỤNG IOT VÀ AI
-Sinh viên thực hiện: Phan Hữu Lộc (22653351) - Đoàn Lan Hương (22002095)
-Giảng viên hướng dẫn: TS. Nguyễn Vũ Lâm
+Sinh viên thực hiện: Phan Hữu Lộc - Đoàn Lan Hương
 ====================================================================================================
 
 MODULE: TỔNG HỢP VÀ CHUẨN HÓA BỘ DỮ LIỆU THỰC NGHIỆM NUÔI TÔM THẺ CHÂN TRẮNG (Litopenaeus vannamei)
